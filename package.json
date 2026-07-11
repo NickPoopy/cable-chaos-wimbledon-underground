@@ -1,0 +1,68 @@
+{
+  "name": "cable-chaos-wimbledon-underground",
+  "version": "0.1.0",
+  "description": "Cable Chaos: Wimbledon Underground — an HTML5 arcade racing game where engineering buggies race to reconnect the broadcast network beneath Wimbledon before play begins.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Cable Chaos Studio",
+  "homepage": "https://github.com/OWNER/cable-chaos-wimbledon-underground",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/OWNER/cable-chaos-wimbledon-underground.git"
+  },
+  "keywords": [
+    "game",
+    "html5",
+    "phaser",
+    "arcade",
+    "racing",
+    "broadcast",
+    "canvas",
+    "webgl"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint . --ext .js",
+    "lint:fix": "eslint . --ext .js --fix",
+    "format": "prettier --write \"**/*.{js,json,css,md,html}\"",
+    "format:check": "prettier --check \"**/*.{js,json,css,md,html}\"",
+    "typecheck": "tsc --noEmit",
+    "validate": "npm run lint && npm run format:check && npm run typecheck && npm run test",
+    "prepare": "husky || true"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^19.6.1",
+    "@commitlint/config-conventional": "^19.6.0",
+    "@eslint/js": "^9.17.0",
+    "@vitest/coverage-v8": "^2.1.8",
+    "eslint": "^9.17.0",
+    "globals": "^15.14.0",
+    "husky": "^9.1.7",
+    "jsdom": "^25.0.1",
+    "lint-staged": "^15.3.0",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7",
+    "vitest": "^2.1.8"
+  },
+  "dependencies": {
+    "phaser": "^3.87.0"
+  },
+  "lint-staged": {
+    "*.js": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,css,md,html}": [
+      "prettier --write"
+    ]
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

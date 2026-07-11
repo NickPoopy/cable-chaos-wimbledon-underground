@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="theme-color" content="#0a0e14" />
+    <meta
+      name="description"
+      content="Cable Chaos: Wimbledon Underground — race engineering buggies through the broadcast cable tunnels beneath Wimbledon."
+    />
+    <title>Cable Chaos: Wimbledon Underground</title>
+    <link rel="preconnect" href="about:blank" />
+    <style>
+      :root {
+        --bg: #0a0e14;
+        --accent: #35e07f;
+        --accent-dim: #1c7a45;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        background: var(--bg);
+        color: #cfe8d8;
+        font-family:
+          'Segoe UI',
+          system-ui,
+          -apple-system,
+          sans-serif;
+        overflow: hidden;
+        overscroll-behavior: none;
+        touch-action: none;
+      }
+
+      #game-root {
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      #loading {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1.2rem;
+        z-index: 10;
+        transition: opacity 0.4s ease;
+      }
+
+      #loading.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .spinner {
+        width: 48px;
+        height: 48px;
+        border: 4px solid var(--accent-dim);
+        border-top-color: var(--accent);
+        border-radius: 50%;
+        animation: spin 0.9s linear infinite;
+      }
+
+      .loading-title {
+        font-size: 1.1rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      canvas {
+        display: block;
+        touch-action: none;
+      }
+
+      /* Respect reduced motion */
+      @media (prefers-reduced-motion: reduce) {
+        .spinner {
+          animation-duration: 2s;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="game-root" role="application" aria-label="Cable Chaos game canvas"></div>
+    <div id="loading">
+      <div class="spinner" aria-hidden="true"></div>
+      <div class="loading-title">Booting broadcast systems…</div>
+    </div>
+    <noscript>
+      <p style="padding: 2rem; text-align: center">
+        Cable Chaos requires JavaScript to run. Please enable it in your browser.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

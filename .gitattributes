@@ -1,0 +1,12 @@
+# Normalise line endings to LF across platforms.
+* text=auto eol=lf
+
+# Treat these as binary (never diff/merge as text).
+*.png binary
+*.jpg binary
+*.gif binary
+*.woff binary
+*.woff2 binary
+*.mp3 binary
+*.ogg binary
+*.wav binary
