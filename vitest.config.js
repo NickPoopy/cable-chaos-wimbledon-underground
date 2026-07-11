@@ -16,6 +16,7 @@ export default defineConfig({
         'src/utils/**/*.js',
         'src/core/EventBus.js',
         'src/core/SaveManager.js',
+        'src/core/AudioManager.js',
         'src/systems/ScoreSystem.js',
         'src/systems/LevelGenerator.js',
         'src/config/balance.js',

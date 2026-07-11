@@ -79,6 +79,7 @@ export class Button extends Phaser.GameObjects.Container {
   }
 
   activate() {
+    this.scene.registry.get('audio')?.play('uiSelect');
     this._onClick?.();
   }
 }

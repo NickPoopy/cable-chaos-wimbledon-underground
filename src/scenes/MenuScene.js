@@ -113,6 +113,15 @@ export class MenuScene extends Phaser.Scene {
       });
       this.buttons.push(btn);
     });
+
+    this.buttons.push(
+      new Button(this, startX, y0 + modes.length * 66, {
+        label: 'Settings',
+        width: 300,
+        height: 44,
+        onClick: () => this.scene.start(SceneKeys.SETTINGS),
+      }),
+    );
   }
 
   _buildGarage() {

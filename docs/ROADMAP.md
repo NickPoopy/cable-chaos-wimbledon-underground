@@ -16,13 +16,15 @@ commit → review loop. Status reflects the current repository.
 - [x] Unit/integration test suite (62 tests) + coverage gate
 - [x] Docs set + GitHub automation (CI, deploy, templates)
 
-## 🔜 Milestone 2 — Feel & audio
+## 🚧 Milestone 2 — Feel & audio (in progress)
 
-- [ ] Procedural/synth SFX (pickup, crash, boost, tunnel drone) + mute setting
-- [ ] Settings scene (volume, reduced motion, reset save)
-- [ ] Screen-shake / damage feedback polish, boost trail tuning
+- [x] Procedural/synth SFX (pickup, bonus, power-up, boost, crash, UI) + mute setting
+- [x] Settings scene (volume, mute, reduced motion, reset save)
+- [x] Crash feedback polish (camera shake + flash, reduced-motion aware)
+- [x] Browser (Playwright) boot/play smoke test in CI — replaces the planned
+      "headless" test with a real Chromium run
+- [ ] Tunnel drone / ambient bed + boost trail tuning
 - [ ] Hidden shortcut lanes (risk/reward branches)
-- [ ] Headless Phaser smoke test in CI
 
 ## 🔭 Milestone 3 — Content & depth
 
@@ -40,9 +42,9 @@ commit → review loop. Status reflects the current repository.
 
 ## Technical debt register
 
-| Item                                | Impact          | Plan                                         |
-| ----------------------------------- | --------------- | -------------------------------------------- |
-| Phaser bundle ~1.5 MB (340 KB gzip) | Load time       | Custom Phaser build / lazy engine chunk (M4) |
-| InputController not unit-tested     | Coverage        | Extract pure intent-merge fn + test (M2)     |
-| No end-to-end scene smoke test      | Regression risk | Headless boot test (M2)                      |
-| Pause UX is minimal                 | Polish          | Dedicated pause overlay scene (M2)           |
+| Item                                | Impact         | Plan                                         |
+| ----------------------------------- | -------------- | -------------------------------------------- |
+| Phaser bundle ~1.5 MB (340 KB gzip) | Load time      | Custom Phaser build / lazy engine chunk (M4) |
+| InputController not unit-tested     | Coverage       | Extract pure intent-merge fn + test (M3)     |
+| ~~No end-to-end scene smoke test~~  | ~~Regression~~ | ✅ Done — Playwright Chromium smoke in CI    |
+| Pause UX is minimal                 | Polish         | Dedicated pause overlay scene (M2)           |

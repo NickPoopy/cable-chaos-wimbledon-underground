@@ -9,16 +9,29 @@ build, manual QA, and (roadmap) headless smoke tests.
 
 ## Stack
 
-- **[Vitest](https://vitest.dev)** with the `jsdom` environment.
+- **[Vitest](https://vitest.dev)** with the `jsdom` environment for unit/integration tests.
+- **[Playwright](https://playwright.dev)** (Chromium) for end-to-end browser smoke tests.
 - V8 coverage with thresholds enforced (see `vitest.config.js`).
 
 ## Running
 
 ```bash
-npm test                # run once
+npm test                # unit/integration tests once
 npm run test:watch      # watch mode
 npm run test:coverage   # coverage → coverage/index.html
+
+npm run test:e2e:install  # one-time: download the Chromium browser
+npm run test:e2e          # build, serve, and run the browser smoke tests
 ```
+
+## End-to-end smoke tests
+
+`jsdom` has no canvas/WebGL context, so unit tests cannot boot Phaser. The
+Playwright suite (`e2e/`) closes that gap: it builds the production bundle,
+serves it, and drives real Chromium to verify the game **boots, reaches the
+menu, starts a run, and logs zero console/page errors**. This is what caught the
+boot-time stack-overflow regression fixed in the Unreleased changelog. It runs
+as a dedicated CI job on every push/PR.
 
 ## Coverage map
 

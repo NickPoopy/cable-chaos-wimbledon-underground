@@ -7,10 +7,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Procedural audio** (`AudioManager`): Web Audio synthesised SFX for pickups,
+  bonuses, power-ups, boost, crashes, and UI — no audio files shipped. Master
+  volume/mute honoured and unlocked on first user gesture.
+- **Settings scene**: master volume, mute, reduced-motion toggle, and a
+  two-step "reset all progress" — all persisted via the SaveManager.
+- **Reduced-motion** support: suppresses camera shake/flash during play.
+- Extra crash feedback (camera flash) gated behind reduced-motion.
+- **End-to-end browser smoke tests** (Playwright + Chromium) that boot the real
+  production bundle, reach the menu, start a run, and assert zero console
+  errors — wired into CI as a dedicated job.
+
+### Fixed
+
+- Boot no longer stack-overflows: removed a `scale.refresh()` call inside the
+  Scale Manager `resize` handler that recursed infinitely (caught by the new
+  e2e smoke test).
+
 ### Planned
 
-- Audio (SFX + tunnel drone) and a settings scene.
-- Headless scene smoke test in CI.
+- Story-mode level scripts, hidden shortcut lanes, daily leaderboard.
 
 ## [0.1.0] — 2026-07-11
 

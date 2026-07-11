@@ -3,6 +3,7 @@ import { GAME_WIDTH, GAME_HEIGHT } from './constants.js';
 import { BootScene } from '../scenes/BootScene.js';
 import { PreloadScene } from '../scenes/PreloadScene.js';
 import { MenuScene } from '../scenes/MenuScene.js';
+import { SettingsScene } from '../scenes/SettingsScene.js';
 import { GameScene } from '../scenes/GameScene.js';
 import { HudScene } from '../scenes/HudScene.js';
 import { GameOverScene } from '../scenes/GameOverScene.js';
@@ -46,6 +47,6 @@ export function createGameConfig(parent) {
       target: 60,
       forceSetTimeOut: false,
     },
-    scene: [BootScene, PreloadScene, MenuScene, GameScene, HudScene, GameOverScene],
+    scene: [BootScene, PreloadScene, MenuScene, SettingsScene, GameScene, HudScene, GameOverScene],
   };
 }

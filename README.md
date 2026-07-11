@@ -8,6 +8,8 @@ A commercial-quality **HTML5 arcade racer** built with **Phaser 3**, **Vite**, a
 [![Deploy](https://github.com/NickPoopy/cable-chaos-wimbledon-underground/actions/workflows/deploy.yml/badge.svg)](https://github.com/NickPoopy/cable-chaos-wimbledon-underground/actions/workflows/deploy.yml)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
+### ▶️ [Play it now](https://nickpoopy.github.io/cable-chaos-wimbledon-underground/)
+
 ---
 
 ## 🎮 Play
@@ -42,11 +44,14 @@ npm run preview    # preview the production build
 ### Quality gates
 
 ```bash
-npm test           # run the unit/integration test suite (Vitest)
-npm run lint       # ESLint
-npm run format     # Prettier (write)
-npm run typecheck  # tsc --noEmit against the typed logic modules
-npm run validate   # lint + format check + typecheck + tests (the CI gate)
+npm test              # unit/integration test suite (Vitest)
+npm run lint          # ESLint
+npm run format        # Prettier (write)
+npm run typecheck     # tsc --noEmit against the typed logic modules
+npm run validate      # lint + format check + typecheck + tests (the CI gate)
+
+npm run test:e2e:install  # one-time: download Chromium for Playwright
+npm run test:e2e          # end-to-end browser smoke tests (real Chromium)
 ```
 
 ---

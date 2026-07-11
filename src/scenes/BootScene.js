@@ -11,8 +11,10 @@ export class BootScene extends Phaser.Scene {
   }
 
   create() {
-    // Keep the canvas responsive to window resizes.
-    this.scale.on('resize', () => this.scale.refresh());
+    // The Scale Manager (FIT + CENTER_BOTH, configured in gameConfig) already
+    // rescales the canvas on window/orientation changes — no manual resize
+    // handler is needed here. (Calling scale.refresh() from a 'resize' listener
+    // re-emits 'resize' and recurses into a stack overflow.)
     this.scene.start(SceneKeys.PRELOAD);
   }
 }

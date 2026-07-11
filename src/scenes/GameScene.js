@@ -1,5 +1,12 @@
 import Phaser from 'phaser';
-import { SceneKeys, GAME_WIDTH, GAME_HEIGHT, GameMode, Events } from '../config/constants.js';
+import {
+  SceneKeys,
+  GAME_WIDTH,
+  GAME_HEIGHT,
+  GameMode,
+  Events,
+  CollectableType,
+} from '../config/constants.js';
 import { Buggy } from '../entities/Buggy.js';
 import { Collectable } from '../entities/Collectable.js';
 import { Obstacle } from '../entities/Obstacle.js';
@@ -70,6 +77,9 @@ export class GameScene extends Phaser.Scene {
 
     this.generator = new LevelGenerator({ seed, laneCount: 5 });
     this.scoreSystem = new ScoreSystem(this.events_);
+    /** @type {import('../core/AudioManager.js').AudioManager} */
+    this.audio = this.registry.get('audio');
+    this._reducedMotion = !!this.save.get().settings.reducedMotion;
 
     // Object pools.
     this.obstacles = this.physics.add.group({
@@ -236,6 +246,10 @@ export class GameScene extends Phaser.Scene {
           break;
       }
       this.events_.emit(Events.POWERUP_ACTIVATED, { type, kind: power.kind });
+      this.audio?.play(power.kind === 'boost' ? 'boost' : 'powerup');
+    } else {
+      // Plain score pickup: brighter cue for the high-value BNC.
+      this.audio?.play(type === CollectableType.BNC ? 'bonus' : 'pickup');
     }
 
     this._popParticles(col.x, col.y, 0x35e07f, 10);
@@ -258,8 +272,12 @@ export class GameScene extends Phaser.Scene {
     if (applied) {
       this.events_.emit(Events.BUGGY_CRASHED, buggy.health);
       this.events_.emit(Events.HEALTH_CHANGED, buggy.health);
-      this.cameras.main.shake(150, 0.008);
+      if (!this._reducedMotion) {
+        this.cameras.main.shake(150, 0.008);
+        this.cameras.main.flash(120, 90, 20, 20);
+      }
       this._popParticles(obs.x, obs.y, 0xff5a3c, 14);
+      this.audio?.play('crash');
       obs.deactivate();
       if (buggy.health <= 0) this._endRun();
     }

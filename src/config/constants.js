@@ -15,6 +15,7 @@ export const SceneKeys = Object.freeze({
   BOOT: 'BootScene',
   PRELOAD: 'PreloadScene',
   MENU: 'MenuScene',
+  SETTINGS: 'SettingsScene',
   GAME: 'GameScene',
   HUD: 'HudScene',
   GAME_OVER: 'GameOverScene',

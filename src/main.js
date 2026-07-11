@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { createGameConfig } from './config/gameConfig.js';
 import { SaveManager } from './core/SaveManager.js';
 import { gameEvents } from './core/EventBus.js';
+import { AudioManager } from './core/AudioManager.js';
 
 /**
  * Application entry point.
@@ -17,8 +18,18 @@ function bootstrap() {
   const game = new Phaser.Game(createGameConfig(parent));
 
   // Shared services available to every scene via this.registry.get(...).
-  game.registry.set('save', new SaveManager());
+  const save = new SaveManager();
+  const settings = save.get().settings;
+  const audio = new AudioManager({ volume: settings.masterVolume, muted: settings.muted });
+  game.registry.set('save', save);
   game.registry.set('events', gameEvents);
+  game.registry.set('audio', audio);
+
+  // Browsers block audio until a user gesture — unlock the context on the first
+  // interaction, then stop listening.
+  const unlockAudio = () => audio.resume();
+  window.addEventListener('pointerdown', unlockAudio, { once: true });
+  window.addEventListener('keydown', unlockAudio, { once: true });
 
   // Dismiss the HTML splash as soon as the boot scene starts rendering.
   game.events.once(Phaser.Core.Events.READY, () => {
@@ -32,10 +43,12 @@ function bootstrap() {
     else game.sound?.resumeAll?.();
   });
 
-  // Expose for debugging in dev only.
+  // Expose the game instance for debugging and end-to-end smoke tests. This is
+  // a read-only handle to an already-public client-side game; it leaks no
+  // secrets and mirrors what most browser games do.
+  /** @type {any} */ (window).__game = game;
   if (import.meta.env?.DEV) {
     console.info('Cable Chaos dev build — game instance on window.__game');
-    /** @type {any} */ (window).__game = game;
   }
 
   return game;
