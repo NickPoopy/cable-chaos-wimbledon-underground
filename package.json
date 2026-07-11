@@ -5,10 +5,10 @@
   "type": "module",
   "license": "MIT",
   "author": "Cable Chaos Studio",
-  "homepage": "https://github.com/OWNER/cable-chaos-wimbledon-underground",
+  "homepage": "https://github.com/NickPoopy/cable-chaos-wimbledon-underground",
   "repository": {
     "type": "git",
-    "url": "https://github.com/OWNER/cable-chaos-wimbledon-underground.git"
+    "url": "https://github.com/NickPoopy/cable-chaos-wimbledon-underground.git"
   },
   "keywords": [
     "game",

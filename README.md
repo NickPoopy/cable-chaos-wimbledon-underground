@@ -4,8 +4,8 @@
 
 A commercial-quality **HTML5 arcade racer** built with **Phaser 3**, **Vite**, and vanilla ES2023 JavaScript. It runs in any modern browser with no installation and deploys as a fully static site to GitHub Pages.
 
-[![CI](https://github.com/OWNER/cable-chaos-wimbledon-underground/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/cable-chaos-wimbledon-underground/actions/workflows/ci.yml)
-[![Deploy](https://github.com/OWNER/cable-chaos-wimbledon-underground/actions/workflows/deploy.yml/badge.svg)](https://github.com/OWNER/cable-chaos-wimbledon-underground/actions/workflows/deploy.yml)
+[![CI](https://github.com/NickPoopy/cable-chaos-wimbledon-underground/actions/workflows/ci.yml/badge.svg)](https://github.com/NickPoopy/cable-chaos-wimbledon-underground/actions/workflows/ci.yml)
+[![Deploy](https://github.com/NickPoopy/cable-chaos-wimbledon-underground/actions/workflows/deploy.yml/badge.svg)](https://github.com/NickPoopy/cable-chaos-wimbledon-underground/actions/workflows/deploy.yml)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
 ---

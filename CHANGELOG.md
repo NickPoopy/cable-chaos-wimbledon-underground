@@ -37,5 +37,5 @@ Initial playable vertical slice.
 - Documentation: README, GDD, architecture, developer/testing/deployment guides,
   coding standards, roadmap, and ADRs.
 
-[Unreleased]: https://github.com/OWNER/cable-chaos-wimbledon-underground/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/OWNER/cable-chaos-wimbledon-underground/releases/tag/v0.1.0
+[Unreleased]: https://github.com/NickPoopy/cable-chaos-wimbledon-underground/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/NickPoopy/cable-chaos-wimbledon-underground/releases/tag/v0.1.0

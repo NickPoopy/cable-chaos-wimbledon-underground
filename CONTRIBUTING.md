@@ -6,7 +6,7 @@ well-tested HTML5 game engineering, so contributions are held to that bar.
 ## Getting started
 
 ```bash
-git clone https://github.com/OWNER/cable-chaos-wimbledon-underground.git
+git clone https://github.com/NickPoopy/cable-chaos-wimbledon-underground.git
 cd cable-chaos-wimbledon-underground
 npm install
 npm run dev
